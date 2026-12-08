@@ -1,18 +1,16 @@
 ---
-title: "DistIE: Distributed Inference Engine"
-excerpt: "Go gateway + C++ KV-cache/memory pool + Python continuous batching. A production-style LLM inference stack, not a notebook demo."
+title: "Manhattan Reasoning"
+excerpt: "Backend for a cloud platform where users and AI agents run RTL on FPGAs: FastAPI/Redis scheduling across 7 boards, plus checks on agent-written RTL."
 collection: portfolio
-date: 2026-09-01
-link: https://github.com/stanzixinwan/distie
+date: 2026-12-01
 ---
 
-[DistIE](https://github.com/stanzixinwan/distie) is a distributed LLM inference engine. The split matches production systems: Go for concurrent serving, C++ for memory and kernels, Python for orchestration.
+Graduate research at Columbia’s Formal Methods and Reasoning Group. Manhattan Reasoning is a cloud platform where users and AI agents run RTL on FPGAs. I am building the backend that gets a design from source to a bitstream, and the checks that catch bad agent-written RTL before it lands on a board.
 
 Highlights
 ======
-- **Go gateway:** gRPC streaming, load balancing, leaky-bucket rate limiting.
-- **C++ engine core:** block-based KV-cache and GPU memory pooling (PagedAttention-style), so allocation is not left to Python GC.
-- **Python orchestrator:** continuous batching, talking to C++ through pybind11.
-- **Serving path:** Protobuf/gRPC between nodes; Docker-oriented deploy.
+- FastAPI/Redis job orchestrator scheduling RTL-to-bitstream builds across 7 FPGA boards.
+- cocotb protocol checkers, SVA assertions, and mutation tests for agent-generated RTL.
+- A reprogrammable protocol-emulator ASIC with a PIO-style I/O core for Jane Street Tiny Tapeout.
 
-Code: [github.com/stanzixinwan/distie](https://github.com/stanzixinwan/distie)
+More context is on the [Research](/research/) page.

@@ -1,0 +1,7 @@
+{%- include base_path -%}
+{%- assign items = site.portfolio | sort: "date" | reverse -%}
+<ul class="rows">
+{%- for post in items %}
+<li class="rows__item"><div class="rows__main"><a class="rows__title" href="{{ base_path }}{{ post.url }}">{{ post.title }}</a>{% if post.excerpt %}<p class="rows__desc">{{ post.excerpt | markdownify | strip_html | strip_newlines }}</p>{% endif %}</div><time class="rows__date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %Y" }}</time></li>
+{%- endfor %}
+</ul>

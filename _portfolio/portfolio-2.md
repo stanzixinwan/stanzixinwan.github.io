@@ -1,18 +1,17 @@
 ---
-title: "Vision-Language-Action Policy Training"
-excerpt: "+18% cross-task VLA success on InternVL-1B; 35% lower I/O latency across 100+ dual-arm episodes (8×A100, SJTU)."
+title: "AssetOpsBench: Agent Harness"
+excerpt: "LLM agent harness for ambiguous maintenance queries. Beat IBM’s reference agent 0.58 vs. 0.44; a 9B model ties Claude Opus at 1/200 the cost."
 collection: portfolio
-date: 2026-08-01
+date: 2026-11-01
 ---
 
-Visiting student researcher at Shanghai Jiao Tong University (advisor: Yutong Ban). Data infrastructure and training for vision-language-action models in bimanual manipulation.
+Student team project with IBM Research. The harness answers ambiguous industrial-maintenance queries: it has to recover from bad tool replies, hit the right rows, and keep a small open model from emitting code that fails.
 
 Highlights
 ======
-- Synchronized dual-arm joint states with 3-channel RGB at 30 FPS.
-- 35% lower I/O latency across 100+ manipulation episodes.
-- Scaled SFT and advantage-conditioned training for InternVL-1B with PyTorch FSDP on 8×A100 GPUs.
-- +18% cross-task policy success.
-- Human-in-the-loop teleoperation for closed-loop evaluation.
+- Beat IBM’s reference agent, 0.58 vs. 0.44 (p < 0.05).
+- A 9B open model ties Claude Opus at about 1/200 the cost.
+- Cut 9B failed-code runs from 15/23 to 2/23 with reply-code recovery, exact-row prompts, and string checks.
+- Self-hosted Qwen 3.5 9B on vLLM (GCP L4). TTFT/TPOT profiling showed decoding is bandwidth-bound.
 
-More context is on the [Research](/research/) page.
+Stack: Python, DSPy, vLLM, GCP, MCP, CouchDB.

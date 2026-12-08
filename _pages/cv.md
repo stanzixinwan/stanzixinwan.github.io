@@ -2,7 +2,6 @@
 layout: archive
 title: "CV"
 permalink: /cv/
-author_profile: true
 redirect_from:
   - /resume
 ---
@@ -13,6 +12,7 @@ redirect_from:
 
 Contact
 ======
+- Phone: 781-547-9050
 - Email: [zixinwan04@gmail.com](mailto:zixinwan04@gmail.com)
 - GitHub: [stanzixinwan](https://github.com/stanzixinwan)
 - LinkedIn: [zixinwan](https://www.linkedin.com/in/zixinwan/)
@@ -21,54 +21,53 @@ Contact
 Education
 ======
 - **Columbia University**, New York, NY  
-  M.S. in Computer Science, Aug 2026 – Dec 2027 (expected)
+  M.S. in Computer Science, Sep 2026 – Dec 2027 (expected)  
+  Coursework: High-Performance Machine Learning, Analysis of Algorithms, AI-native Computing
 
 - **Brandeis University**, Waltham, MA  
   B.S. in Computer Science and Biology, Aug 2022 – May 2026  
   GPA: 3.76 / 4.00, *magna cum laude*, Dean's List  
-  Coursework: Machine Learning, Natural Language Processing, Linear Algebra, Statistics, Data Structures & Algorithms, Computer Systems, Operating Systems, Theory of Computation
-
-Research
-======
-- **Honors thesis**, Van Hooser Lab (advisor: Stephen D. Van Hooser): functional decoding and neural tuning dynamics in visual cortex. Manuscript in preparation. [Research](/research/)
-- **Visiting student researcher**, Shanghai Jiao Tong University (advisor: Yutong Ban): multimodal VLA training and dual-arm data infrastructure, including +18% cross-task success on InternVL-1B (8×A100).
+  Coursework: Machine Learning, Natural Language Processing, Foundations of LLMs, Computer Systems, Software Development, Data Structures, Statistics, Linear Algebra, Discrete Maths
 
 Experience
 ======
-- **Visiting Student Researcher**, Shanghai Jiao Tong University, Shanghai, China  
-  June 2026 – Sept 2026  
-  - Engineered a high-throughput multimodal data pipeline synchronizing dual-arm joint states and 3-channel RGB camera feeds at 30 FPS, reducing I/O latency by 35% across 100+ manipulation episodes.
-  - Scaled SFT and advantage-conditioned policy training for an InternVL-1B vision-language-action model.
-  - Improved cross-task policy success rates by 18%, using PyTorch FSDP on an 8×A100 GPU cluster.
-  - Built a low-latency human-in-the-loop teleoperation and intervention framework for closed-loop evaluation.
+- **Graduate Research Assistant**, Formal Methods and Reasoning Group (FoRG), Columbia University, New York, NY  
+  Sep 2026 – present  
+  - Building the backend for Manhattan Reasoning, a cloud platform where users and AI agents run RTL on FPGAs.
+  - Developing a FastAPI/Redis job orchestrator that schedules RTL-to-bitstream builds across 7 FPGA boards.
+  - Designing cocotb protocol checkers, SVA assertions, and mutation tests to catch bugs in agent-generated RTL.
+  - Architecting a reprogrammable protocol-emulator ASIC with a PIO-style I/O core for Jane Street Tiny Tapeout.
 
-- **Machine Learning Research Assistant**, Van Hooser Lab, Brandeis University, Waltham, MA  
-  Sept 2024 – May 2026  
-  - Authored and defended an honors thesis on functional decoding and neural tuning dynamics in visual cortex.
-  - Architected an automated scientific compute pipeline in Python/MATLAB for 2-photon calcium imaging data, transforming terabytes of raw fluorescence streams into memory-mapped binary representations.
-  - Developed 50+ modular feature extraction scripts, cutting data processing time by 40%.
-  - Maintained CI/CD workflows for open-source scientific tools (`vhlab-toolbox` and NDI-matlab).
+- **Research Intern**, SIRIUS Lab, Shanghai Jiao Tong University, Shanghai, China  
+  June 2026 – Sep 2026  
+  - Set up bimanual SO-101 teleoperation with wrist and RealSense cameras and collected 100+ towel-folding demonstrations.
+  - Merged sharded LeRobot recordings into unified training sets, debugging feature-schema mismatches.
+  - Trained a two-stage InternVL3-1B-based VLA policy on multi-GPU servers with bf16 and FlashAttention.
+  - Ran human-in-the-loop policy rollouts with teleop takeover to collect intervention data for offline RL.
 
-- **Software Engineer Intern**, Noah AI, Remote  
-  May 2024 – Aug 2024  
-  - Designed and deployed an enterprise hybrid RAG pipeline combining dense vector embeddings (FAISS) with BM25 sparse keyword search over medical literature, improving retrieval and reducing hallucinations by 15%.
-  - Implemented Cross-Encoder re-ranking and structured JSON Schema validation layers, enforcing output format constraints across high-concurrency LLM agent workflows.
-  - Developed backend microservices using FastAPI and Next.js modules, optimizing API response times.
+- **Research Assistant**, Van Hooser Lab, Brandeis University, Waltham, MA  
+  Sep 2024 – May 2026  
+  - Built a MATLAB/Python pipeline converting terabytes of 2-photon imaging data into memory-mapped binaries.
+  - Maintained GitHub Actions CI/CD for open-source MATLAB toolboxes (`vhlab-toolbox`, NDI-matlab).
+  - Authored and defended an honors thesis on joint-tuning dynamics and functional maps in visual cortex.
 
 Projects
 ======
-- **DistIE: Distributed Inference Engine** · Go, C++, Python, gRPC, pybind11  
-  Building a multi-node LLM inference stack: a Go gateway for concurrent streaming requests, a C++ core for block-based KV-cache and GPU memory pooling, and Python orchestration for continuous batching. [GitHub](https://github.com/stanzixinwan/distie)
+- **AssetOpsBench: Agent Harness** · Python, DSPy, vLLM, GCP, MCP, CouchDB  
+  - Leading a student team with IBM Research building an LLM agent harness for ambiguous maintenance queries.
+  - Beat IBM’s reference agent 0.58 vs. 0.44 (p < 0.05); a 9B open model ties Claude Opus at 1/200 the cost.
+  - Cut 9B failed-code runs from 15/23 to 2/23 via reply-code recovery, exact-row prompts, and string checks.
+  - Self-hosted Qwen 3.5 9B on vLLM (GCP L4); profiled TTFT/TPOT and found decoding bandwidth-bound.
 
-- **Cross-Domain Text-to-SQL System** · PyTorch, Transformers, LoRA/QLoRA, FAISS, Docker, FastAPI  
-  Fine-tuned encoder-decoder models with QLoRA on the Spider benchmark, reaching 82% execution accuracy on unseen multi-table schemas. Built a schema-aware RAG pipeline with FAISS and containerized inference behind asynchronous FastAPI endpoints.
-
-- **LLM-Powered Nutrition Tracking Platform** · Python, TypeScript, PostgreSQL, Prisma, Vitest  
-  Built an AI agent orchestration system that parses unstructured dietary text into validated macronutrient structures. Designed a high-concurrency PostgreSQL schema with Prisma and CI/CD with Vitest and GitHub Actions (90%+ coverage).
+- **Characterizing Embodied AI Agents on Shared GPUs** · Python, PyTorch, CUDA, MuJoCo  
+  - Built a tracing proxy and harness profiling a 4-model embodied-AI agent on A100 GPUs and Jetson Thor.
+  - Showed models take 17% of episode time on A100 vs. 40% on Thor; VLA kernels idle 69% of each call.
+  - Raised throughput 20% by pairing VLM replicas with cross-episode VLA batching; each alone gave under 6%.
+  - Cut episode time 12.6% via lazy artifact I/O; derived share-based bounds that held for every optimization.
 
 Skills
 ======
-- **Programming:** Python, Java, C/C++/C#, JavaScript, SQL, Go, HTML/CSS
-- **Frameworks:** React, Next.js, FastAPI, Node.js, Prisma ORM
-- **Dev & infra:** Git, GitHub Actions, Linux, CI/CD, Vitest, PostgreSQL, Docker
-- **Libraries:** PyTorch, FAISS, scikit-learn, Pandas, NumPy
+- **Languages:** Python, Java, C/C++, JavaScript, Go, C#, SQL, MATLAB, Bash
+- **Backend & web:** FastAPI, gRPC/Protobuf, REST APIs, Node.js, React
+- **Infra & tools:** Linux, Docker, Redis, PostgreSQL, Git, GitHub Actions (CI/CD)
+- **ML & AI:** PyTorch, FlashAttention, CUDA Graphs, Hugging Face, LoRA, FAISS

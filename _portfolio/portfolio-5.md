@@ -1,15 +1,16 @@
 ---
-title: "LLM-Powered Nutrition Tracker"
-excerpt: "Schema-validated LLM agents for dietary logs, PostgreSQL/Prisma, and 90%+ test coverage (Vitest, GitHub Actions)."
+title: "Scientific Compute for 2-Photon Imaging"
+excerpt: "MATLAB/Python pipelines for terabytes of 2-photon imaging, and an honors thesis on joint-tuning dynamics in visual cortex."
 collection: portfolio
-date: 2026-01-01
+date: 2026-05-01
 ---
 
-Full-stack project: unstructured food logs to structured nutrition records via LLM agents and a typed backend.
+Van Hooser Lab, Brandeis University (advisor: Stephen D. Van Hooser). Research software for 2-photon calcium imaging, plus an honors thesis on joint-tuning dynamics and functional maps in visual cortex.
 
 Highlights
 ======
-- Agents parse dietary text into validated macronutrient structures.
-- Strict JSON schemas on model output.
-- PostgreSQL schema via Prisma ORM.
-- CI/CD with Vitest and GitHub Actions (90%+ coverage).
+- MATLAB/Python pipeline from terabytes of raw imaging data to memory-mapped binaries.
+- GitHub Actions CI/CD for `vhlab-toolbox` and NDI-matlab.
+- Honors thesis on joint-tuning dynamics and functional maps, defended in 2026.
+
+See the [Research](/research/) page for the thesis and advisor.

@@ -2,14 +2,8 @@
 layout: archive
 title: "Portfolio"
 permalink: /portfolio/
-author_profile: true
 ---
 
-{% include base_path %}
+<p class="lede">Current research first, then agent and robot-systems projects.</p>
 
-Systems and research first, then applied ML. DistIE and lab work are the pieces I would send a recruiter or a PI.
-
-{% assign items = site.portfolio | sort: "date" | reverse %}
-{% for post in items %}
-  {% include archive-single.html %}
-{% endfor %}
+{% include work-list.html %}

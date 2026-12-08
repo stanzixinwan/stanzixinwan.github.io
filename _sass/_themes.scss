@@ -13,13 +13,15 @@ $doc-font-size              : 16;
 $paragraph-indent           : false; // true, false (default)
 $indent-var                 : 1.3em;
 
-/* EB Garamond sitewide (loaded in head/custom.html); $sans-serif aliases serif for nav/UI that still references sans variables */
-$serif                      : "EB Garamond", Garamond, "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+/* All serif: Newsreader (display) for titles and section headings; Literata for text, nav and labels.
+   $sans-serif aliases Literata so template UI that references it stays serif too. */
+$serif                      : "Literata", "Noto Serif SC", Georgia, "Times New Roman", serif;
 $sans-serif                 : $serif;
 $monospace                  : Monaco, Consolas, "Lucida Console", monospace;
 
 /* Sans serif typefaces */
 $sans-serif-narrow          : $sans-serif;
+$display                    : "Newsreader", "Noto Serif SC", Georgia, serif;
 $helvetica                  : Helvetica, "Helvetica Neue", Arial, sans-serif;
 
 /* Serif typefaces */
@@ -39,10 +41,10 @@ $type-size-6                : 0.75em;   // ~12px
 $type-size-7                : 0.6875em; // ~11px
 $type-size-8                : 0.625em;  // ~10px
 
-/* All serif: body, headings, navigation, sidebar */
+/* Serif for reading text, sans for headings and UI */
 $global-font-family         : $serif;
-$header-font-family         : $serif;
-$caption-font-family        : $serif;
+$header-font-family         : $sans-serif;
+$caption-font-family        : $sans-serif;
 
 /* ==========================================================================
    Breakpoints

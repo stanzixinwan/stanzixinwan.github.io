@@ -1,31 +1,35 @@
 ---
 permalink: /research/
 title: "Research"
-author_profile: true
 ---
 
-I work on **neural data analysis** and **robot learning systems**: decoding visual cortex activity at scale, and training vision-language-action policies from multimodal robot demonstrations.
+I work on systems where AI agents meet hardware and robots: scheduling RTL builds onto FPGAs, checking agent-generated RTL, and training vision-language-action policies from demonstrations.
 
-Honors thesis
+Formal methods and hardware
 ======
-**Functional decoding and neural tuning dynamics in visual cortex**  
-Brandeis University, 2024–2026  
-Advisor: [Stephen D. Van Hooser](https://www.brandeis.edu/biology/faculty/van-hooser-stephen.html) ([lab](https://www.vhlab.org/))
+**Graduate research assistant**  
+Columbia University, [Formal Methods and Reasoning Group (FoRG)](https://www.cs.columbia.edu/~ms6147/), Sep 2026 – present
 
-I wrote and defended a senior honors thesis on how visual cortical neurons encode and change their tuning. Alongside the thesis I built the lab software that made the analysis possible: Python/MATLAB pipelines that turn terabytes of 2-photon calcium imaging into memory-mapped binaries, plus 50+ feature-extraction scripts (about 40% faster processing). I also maintained CI for open-source lab tools (`vhlab-toolbox`, NDI-matlab).
-
-**Status:** manuscript in preparation.
+I am building the backend for Manhattan Reasoning, a cloud platform where users and AI agents run RTL on FPGAs. The job path is a FastAPI/Redis orchestrator that schedules RTL-to-bitstream builds across 7 FPGA boards. To catch bugs in agent-generated RTL I am designing cocotb protocol checkers, SVA assertions, and mutation tests. I am also architecting a reprogrammable protocol-emulator ASIC with a PIO-style I/O core for Jane Street Tiny Tapeout.
 
 Vision-language-action and manipulation
 ======
-**Visiting student researcher**  
-Shanghai Jiao Tong University, June–Sept 2026  
+**Research intern**  
+Shanghai Jiao Tong University, SIRIUS Lab, June–Sep 2026  
 Advisor: [Yutong Ban](https://sirius.sjtu.edu.cn/people.html)
 
-I engineered a multimodal data pipeline that synchronizes dual-arm joint states with 3-channel RGB at 30 FPS (35% lower I/O latency across 100+ episodes), scaled SFT and advantage-conditioned training for an InternVL-1B VLA model on 8×A100 GPUs with PyTorch FSDP, and improved cross-task policy success by 18%. I also built a human-in-the-loop teleoperation stack for closed-loop evaluation.
+I set up bimanual SO-101 teleoperation with wrist and RealSense cameras and collected 100+ towel-folding demonstrations. I merged sharded LeRobot recordings into unified training sets (including feature-schema mismatches across shards), trained a two-stage InternVL3-1B vision-language-action policy on multi-GPU servers with bf16 and FlashAttention, and ran human-in-the-loop policy rollouts with teleop takeover to collect intervention data for offline RL.
+
+Honors thesis
+======
+**Joint-tuning dynamics and functional maps in visual cortex**  
+Brandeis University, 2024–2026  
+Advisor: [Stephen D. Van Hooser](https://www.brandeis.edu/biology/faculty/van-hooser-stephen.html) ([lab](https://www.vhlab.org/))
+
+I wrote and defended a senior honors thesis on joint-tuning dynamics and functional maps in visual cortex. The analysis sits on a MATLAB/Python pipeline that turns terabytes of 2-photon calcium imaging into memory-mapped binaries. I also maintained GitHub Actions CI/CD for the open-source MATLAB toolboxes `vhlab-toolbox` and NDI-matlab.
 
 Publications
 ======
-- Wan, Z. Honors thesis on functional decoding and neural tuning dynamics in visual cortex. Brandeis University, 2026. *Manuscript in preparation.*
+- Wan, Z. Honors thesis on joint-tuning dynamics and functional maps in visual cortex. Brandeis University, 2026.
 
 [Portfolio](/portfolio/) · [CV](/cv/) · [Download PDF](/files/Resume_Zixin_Wan.pdf)
