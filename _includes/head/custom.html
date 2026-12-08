@@ -2,6 +2,9 @@
 
 <!-- start custom head snippets -->
 
+<!-- Apply the saved (or OS) colour theme before first paint, so dark mode doesn't flash light between pages -->
+<script>(function(){try{var t=localStorage.getItem("theme")||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
+
 <!-- Typography: Newsreader Display for titles, Literata for everything else, Noto Serif SC for the Chinese name only (Google Fonts) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
