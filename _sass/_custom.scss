@@ -51,8 +51,20 @@ $measure: 40rem;
 
 /* ---------- base type ---------- */
 
-html { font-size: 17px; }
+html {
+  font-size: 17px;
+  /* Reserve the scrollbar track on short and long pages. gutter only applies
+     once overflow is not `visible`. */
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
 @media (max-width: 600px) { html { font-size: 16px; } }
+
+/* One bar height, shared by the fixed masthead and the spacer under it.
+   The template paints 70px of body padding, then greedy-nav.js measures the
+   real bar (~63px) and rewrites the padding, which yanks the text on every
+   page load. Pin both to the same length so the first paint is the last. */
+$masthead-bar: 3.7rem;
 
 body {
   font-family: $serif;
@@ -62,6 +74,7 @@ body {
   background: var(--paper);
   font-feature-settings: "kern", "liga";
   -webkit-font-smoothing: antialiased;
+  padding-top: $masthead-bar !important;
 }
 
 a {
@@ -99,13 +112,23 @@ a {
 
 .masthead {
   animation: none;
+  height: $masthead-bar;
   &::after { display: none; }
 }
 
 .masthead__inner-wrap {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
   max-width: $measure + 3rem;
-  padding: 1.1rem 1.5rem;
+  height: $masthead-bar;
+  padding: 0 1.5rem;
   font-family: $sans-serif;
+}
+
+.masthead__menu {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .greedy-nav {

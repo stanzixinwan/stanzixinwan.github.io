@@ -5,10 +5,17 @@
 <!-- Apply the saved (or OS) colour theme before first paint, so dark mode doesn't flash light between pages -->
 <script>(function(){try{var t=localStorage.getItem("theme")||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
 
-<!-- Typography: Newsreader Display for titles, Literata for everything else, Noto Serif SC for the Chinese name only (Google Fonts) -->
+<!-- Typography: Newsreader (titles) and Literata (everything else) are self-hosted and preloaded so text
+     doesn't re-flow when a page loads; Noto Serif SC comes from Google Fonts for the three Chinese characters only -->
+<link rel="preload" href="{{ base_path }}/assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ base_path }}/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Literata"; src: url("{{ base_path }}/assets/fonts/literata-latin.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Literata"; src: url("{{ base_path }}/assets/fonts/literata-latin-italic.woff2") format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url("{{ base_path }}/assets/fonts/newsreader-latin.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..700&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400&text=%E4%B8%87%E5%AD%90%E6%96%B0&display=swap" rel="stylesheet">
 
 <!-- Support for Academicons -->
