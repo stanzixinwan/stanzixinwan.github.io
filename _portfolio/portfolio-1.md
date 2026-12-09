@@ -1,16 +1,18 @@
 ---
-title: "Manhattan Reasoning"
-excerpt: "Backend for a cloud platform where users and AI agents run RTL on FPGAs: FastAPI/Redis scheduling across 7 boards, plus checks on agent-written RTL."
+title: "Embodied AI Agents on Shared GPUs"
+excerpt: "Tracing a 4-model agent on A100 and Jetson Thor/Orin. VLA batching plus VLM replicas raised throughput 19%. First-author paper for ISPASS 2027."
 collection: portfolio
 date: 2026-12-01
 ---
 
-Graduate research at Columbia’s Formal Methods and Reasoning Group. Manhattan Reasoning is a cloud platform where users and AI agents run RTL on FPGAs. I am building the backend that gets a design from source to a bitstream, and the checks that catch bad agent-written RTL before it lands on a board.
+Student researcher at Columbia University (advisor: Prof. Zishen Wan). The question is how a multi-model embodied-AI agent behaves when several episodes share one GPU, and which serving tricks still move throughput.
 
 Highlights
 ======
-- FastAPI/Redis job orchestrator scheduling RTL-to-bitstream builds across 7 FPGA boards.
-- cocotb protocol checkers, SVA assertions, and mutation tests for agent-generated RTL.
-- A reprogrammable protocol-emulator ASIC with a PIO-style I/O core for Jane Street Tiny Tapeout.
+- Tracing tools in PyTorch, CUDA, and Nsight for a 4-model agent on A100 and Jetson Thor/Orin.
+- Throughput up 19% by combining cross-episode VLA batching with VLM model replicas.
+- Segmentation latency down 14× by moving mask selection on-GPU and removing a 0.8 GB copy.
+- Edge GPUs saturate at 4–8 concurrent episodes, versus 16+ on A100, so batching stops helping.
+- First-author paper for ISPASS 2027.
 
 More context is on the [Research](/research/) page.

@@ -5,9 +5,9 @@ portrait: portrait.jpg
 subtitle: "万子新, Stan"
 ---
 
-<p class="lede">I build systems where AI agents meet real hardware and robots: FPGA build orchestration, checks on agent-written RTL, LLM agent harnesses, and vision-language-action training.</p>
+<p class="lede">I build ML systems for agents and models that share real hardware: embodied-AI serving on GPUs, LLM inference, agent harnesses, and checks on agent-written RTL.</p>
 
-M.S. student in Computer Science at Columbia and graduate research assistant in the Formal Methods and Reasoning Group. Open to internships and research collaborations in ML systems, agent infrastructure, hardware, and robot learning.
+M.S. student in Computer Science at Columbia. Student researcher with Prof. Zishen Wan and graduate research assistant in the Formal Methods and Reasoning Group. Open to internships and research collaborations in ML systems, LLM inference, and embodied AI.
 
 <ul class="link-row">
   <li><a href="mailto:zixinwan04@gmail.com">Email</a></li>

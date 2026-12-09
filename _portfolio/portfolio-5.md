@@ -1,16 +1,15 @@
 ---
-title: "Scientific Compute for 2-Photon Imaging"
-excerpt: "MATLAB/Python pipelines for terabytes of 2-photon imaging, and an honors thesis on joint-tuning dynamics in visual cortex."
+title: "Pipelines for Terabyte-Scale Imaging"
+excerpt: "Python/MATLAB pipeline from terabytes of imaging data to memory-mapped binaries, plus repositories in vhlab-toolbox and NDI-matlab."
 collection: portfolio
 date: 2026-05-01
 ---
 
-Van Hooser Lab, Brandeis University (advisor: Stephen D. Van Hooser). Research software for 2-photon calcium imaging, plus an honors thesis on joint-tuning dynamics and functional maps in visual cortex.
+Van Hooser Lab, Brandeis University (advisor: Stephen D. Van Hooser). Research software for large imaging datasets and contributions to the lab’s open-source MATLAB libraries.
 
 Highlights
 ======
-- MATLAB/Python pipeline from terabytes of raw imaging data to memory-mapped binaries.
-- GitHub Actions CI/CD for `vhlab-toolbox` and NDI-matlab.
-- Honors thesis on joint-tuning dynamics and functional maps, defended in 2026.
+- Python/MATLAB pipeline converting terabytes of imaging data to memory-mapped binaries.
+- Independent repositories contributed to `vhlab-toolbox` and NDI-matlab.
 
-See the [Research](/research/) page for the thesis and advisor.
+See the [Research](/research/) page for the lab and advisor.

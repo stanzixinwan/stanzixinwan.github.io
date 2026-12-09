@@ -1,17 +1,16 @@
 ---
-title: "Bimanual Towel Folding with a VLA Policy"
-excerpt: "SO-101 teleoperation, 100+ towel-folding demos, and a two-stage InternVL3-1B policy trained with bf16 and FlashAttention."
+title: "Training Data for a 1B Vision-Language-Action Model"
+excerpt: "Pipeline that merges 100+ sharded robot recordings into one training set, then multi-GPU training with bf16 and FlashAttention."
 collection: portfolio
 date: 2026-09-01
 ---
 
-Research intern at Shanghai Jiao Tong University’s SIRIUS Lab (advisor: Yutong Ban). Data collection and training for a bimanual vision-language-action policy.
+Research intern at Shanghai Jiao Tong University’s SIRIUS Lab. The work is the path from mismatched recording shards to a trained 1B vision-language-action policy.
 
 Highlights
 ======
-- Bimanual SO-101 teleoperation with wrist cameras and a RealSense.
-- 100+ towel-folding demonstrations, merged from sharded LeRobot recordings into one training set.
-- Two-stage InternVL3-1B VLA policy on multi-GPU servers, bf16 and FlashAttention.
-- Human-in-the-loop rollouts: teleop takeover collects intervention data for offline RL.
+- Data pipeline merging sharded 100+ robot recordings into unified training sets.
+- Schema mismatches across shards fixed before training.
+- Multi-GPU training of a 1B vision-language-action model with bf16 and FlashAttention.
 
 More context is on the [Research](/research/) page.

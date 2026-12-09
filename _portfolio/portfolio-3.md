@@ -1,17 +1,17 @@
 ---
-title: "Characterizing Embodied AI Agents on Shared GPUs"
-excerpt: "Tracing harness for a 4-model embodied agent on A100 and Jetson Thor. Pairing VLM replicas with VLA batching raised throughput 20%."
+title: "DistIE: LLM Inference Server"
+excerpt: "Go gRPC gateway, Python GPU worker, and a C++ KV allocator. Continuous batching raised throughput 24×; CUDA Graphs cut p50 TPOT from 29.8 ms to 22.7 ms."
 collection: portfolio
 date: 2026-10-01
 ---
 
-A measurement study of a four-model embodied-AI agent sharing a GPU. The question is where episode time actually goes, and which serving tricks move it.
+An LLM inference server split across a Go gateway, a Python GPU worker, and a C++ KV block allocator. The goal is continuous batching over a paged cache without drifting from Hugging Face outputs.
 
 Highlights
 ======
-- Tracing proxy and harness on A100 GPUs and Jetson Thor.
-- Models take 17% of episode time on A100 and 40% on Thor. VLA kernels sit idle for 69% of each call.
-- Pairing VLM replicas with cross-episode VLA batching raised throughput 20%. Either change alone stayed under 6%.
-- Lazy artifact I/O cut episode time 12.6%. Share-based bounds held for every optimization we tried.
+- Go gRPC gateway, Python GPU worker, C++ KV block allocator.
+- Throughput up 24× via continuous batching over a paged KV cache. Outputs match Hugging Face exactly.
+- 83% of vLLM on A100. The high-concurrency gap traces to CPU kernel-launch overhead.
+- Batched decode captured as CUDA Graphs: +33% throughput, p50 TPOT from 29.8 ms to 22.7 ms.
 
-Stack: Python, PyTorch, CUDA, MuJoCo.
+Stack: Go, Python, C++, gRPC, PyTorch, CUDA Graphs.
