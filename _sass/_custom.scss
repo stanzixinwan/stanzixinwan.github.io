@@ -22,6 +22,9 @@
   --global-masthead-link-color       : var(--muted);
   --global-masthead-link-color-hover : var(--ink);
   --global-base-color                : var(--accent);
+  /* Follow the window, then stop so a fullscreen monitor does not become one long line. */
+  --column : min(80vw, 80rem);
+  --gutter : clamp(1.25rem, 2vw, 2rem);
 }
 
 html[data-theme="dark"] {
@@ -46,8 +49,6 @@ html[data-theme="dark"] {
   --global-code-background-color     : #1e2224;
   --global-code-text-color           : var(--ink);
 }
-
-$measure: 40rem;
 
 /* ---------- base type ---------- */
 
@@ -92,9 +93,9 @@ a {
 /* ---------- layout: one centred column, no sidebar ---------- */
 
 #main {
-  max-width: $measure + 3rem;
+  max-width: var(--column);
   margin: 0 auto;
-  padding: 4rem 1.5rem 0;
+  padding: 4rem var(--gutter) 0;
   animation: none;
 }
 
@@ -120,9 +121,9 @@ a {
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  max-width: $measure + 3rem;
+  max-width: var(--column);
   height: $masthead-bar;
-  padding: 0 1.5rem;
+  padding: 0 var(--gutter);
   font-family: $sans-serif;
 }
 
@@ -344,9 +345,9 @@ a.rows__title {
   font-size: 0.85rem;
 
   footer {
-    max-width: $measure + 3rem;
+    max-width: var(--column);
     margin: 0 auto;
-    padding: 0 1.5rem;
+    padding: 0 var(--gutter);
   }
 
   a { color: var(--muted); }
